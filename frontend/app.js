@@ -7,6 +7,8 @@ form.addEventListener("submit", async (event) => {
   const response = await fetch(`http://localhost:3000/weather?city=${city}`);
   const data = await response.json();
   weatherDiv.innerHTML = `
-     ${data.msg}
-   `;
+    <p>Temperature: ${data.temperature}</p>
+    <p>Description: ${data.description}</p>
+    <img src="http://openweathermap.org/img/w/${data.icon}.png" alt="Weather Icon" />
+  `;
 });
